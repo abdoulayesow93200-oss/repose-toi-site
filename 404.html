@@ -63,6 +63,10 @@
   // avec un slash final, ou toute autre casse. On les renvoie sur la PAGE,
   // jamais sur l'accueil : une demande de suppression de compte ne doit pas
   // se perdre, et Google verifie cette URL.
+  if (chemin.indexOf('suppression') !== -1) {
+    location.replace(base + 'suppression-compte');
+    return;
+  }
   if (chemin.indexOf('deleteaccount') !== -1 || chemin.indexOf('supprimer') !== -1) {
     location.replace(base + 'DeleteAccount.html');
     return;
